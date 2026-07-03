@@ -1,0 +1,12 @@
+---
+- name: Test Localhost
+  hosts: webservers
+
+  tasks:
+    - name: Show hostname
+      command: hostname
+      register: result
+
+    - name: Print hostname
+      debug:
+        var: result.stdout
